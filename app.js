@@ -12,67 +12,181 @@ class Crypto{
         this.image=coin.image;
     }
 }
-async function fetchCryptoData(){
-    allCryptos=data.map(coin=> new Crypto(coin));
+ async function fetchCryptoData(){
+       try{
 
-    renderCryptos(allCryptos);
-    try{
-        const response=await fetch(API_URL);
 
-        const data= await response.json();
-
-        console.log("Raw API Data:");
-        console.log(data);
+        const response = await fetch(API_URL);
+        
+        const data = await response.json();
        
-        const cryptoList= data.map(coin=> new Crypto(coin));
-        console.log("Modeled Crypto Data:")
-        RenderCryptos(cryptoList);
-    } 
-    catch (error) {
-    console.error("Error fetching crypto data:", error);
+        allCryptos = data.map(
+            coin => new Crypto(coin)
+        );
 
+        renderCryptos(allCryptos);
+    
+    } catch (error) {
+    
+        console.error(
+            "Error fetching crypto data:",
+            error
+        );
     }
-}
+   
+}   
 
-fetchCryptoData();
 
 function renderCryptos(cryptoList){
-    const container= document.getElementById("cyrpto-container");
+    const container = document.getElementById("crypto-container");
+
+
     container.innerHTML="";
 
-    const fragment= document.createDocumentFragment();
+    const fragment = document.createDocumentFragment();
 
     cryptoList.forEach(crypto => {
       const card= document.createElement("div");
       card.classList.add("crypto-card");
+
+
       const name=document.createElement("h2");
       name.textContent = crypto.name;
 
       const symbol= document.createElement("p");
-      symbol.textContent= 'Price: $${crypto.price}';
+      symbol.textContent= `Symbol: ${crypto.symbol}`;
 
 
-      card.appendChild(name);
+      const price= document.createElement("p");
+      price.textContent= 
+      `Price: $${crypto.price.toLocaleString()}`;
+
+        const marketCap = document.createElement("p");
+ marketCap.textContent = 
+ `Market Cap: $${crypto.marketCap.toLocaleString()}`;
+
+   const image = document.createElement("img");
+ image.src = crypto.image;
+ image.alt = `${crypto.name} logo`;
+
+        card.appendChild(image);
+       card.appendChild(name);
       card.appendChild(symbol);
       card.appendChild(price);
-       
-      fragment.appendChild(card);
-    });
+      card.appendChild(marketCap);
 
-    container.appendChild(fragment);
+      fragment.appendChild(card);
+
+      
+});
+
+
+ container.appendChild(fragment);
 
 }
+
 const searchInput=
-document.getElementById("searchInput");
+    document.getElementById("searchInput");
 
-searchInput.addEventListener("input", () => {
-    const searchTerm=
-    searchInput.value.toLowerCase
+    searchInput.addEventListener("input", () => {
 
-    const filteredCryptos=
-    allCryptos.filter(crypto=>
-        crypto.name.toLowerCase().includes(searchTerm)
-    );
+        const searchTerm =
+        searchInput.value.toLowerCase();
 
-    renderCryptos(filteredCryptos);
-})
+        const filteredCryptos =
+        allCryptos.filter(crypto =>
+            crypto.name.toLowerCase().includes(searchTerm)
+
+        );
+        renderCryptos(filteredCryptos);
+    });
+const sortSelect =
+    document.getElementById("sortSelect");
+
+    sortSelect.addEventListener("change", () => {
+
+        const sortedCryptos = [... allCryptos];
+
+        if(sortSelect.value === "price") {
+
+            sortedCryptos.sort(
+                (a, b) => b.price - a.price
+            );
+        } else if (sortSelect.value === "name") {
+
+            sortedCryptos.sort(
+            
+            (a,b) => a.name.localeCompare(b.name)
+            );
+        }
+        renderCryptos(sortedCryptos);
+    });
+
+
+
+const form =
+document.getElementById("contactForm");
+
+form.addEventListener("submit", event => {
+     
+document.getElementById("nameError").textContent= "";
+document.getElementById("emailError").textContent="";
+document.getElementById("priceError").textContent= "";
+    event.preventDefault();
+
+    let valid=true;
+
+    const username =
+    document.getElementById("username");
+
+    const email = 
+    document.getElementById("email");
+
+
+    const maxPrice =
+    document.getElementById("maxPrice");
+
+     if (username.value.trim() === "") {
+
+        document.getElementById("nameError")
+        .textContent = "Name required";
+
+        valid=false;
+     }
+     if (
+        maxPrice.value === "" ||
+        maxPrice.value <= 0
+     )  {
+        document.getElementById("priceError")
+        .textContent =
+        "Price must be greater than 0";
+
+        valid=false;
+     }
+
+     if (!email.value.includes("@"))   {
+
+        document.getElementById("emailError")
+
+             .textContent="valid email required";
+
+             valid=false;
+     }
+
+
+     const emailPattern = 
+     /^[^\s@]+@[^\s@]+$/;
+
+     if (!emailPattern.test(email.value))  {
+        document.getElementById("emailError")
+        .textContent = "Enter a valid email.";
+        valid=false;
+     }
+
+     if(valid)  {
+        alert("Form submitted successfully!");
+     }
+
+});
+
+fetchCryptoData();

@@ -26,15 +26,42 @@
         <button  id="loadBtn"> Load Crypto Data</button>
         </section>
 
-        <section id="cyrpto-container">
+        <section id="crypto-container">
         <p> Cryptocurrency data will appear here.</p>
         </section>
+
+        <select id="sortSelect">
+        <option value="default">Sort By</option>
+        <option value="price">Price (Highest First)</option>
+        <option value="name">Name (A-Z)</option>
+        </select>
+
+        <form id="contactForm">
+
+            <label for="username">Name</label>
+            <input type="text" id="username">
+
+            <span id="nameError"></span>
+            <label for="email">Email</label>
+            <input type="email" id="email">
+
+        <span id="emailError"></span>
+
+        <label for="maxPrice">Price Limit</label>
+        <input type="number" id="maxPrice">
+
+        <span id="priceError"></span>
+        <button type="submit">
+            Submit
+        </button>
+        </form>
+
+
     </main>
 
     <footer>
         <p>CS2100 Capstone Project-CurrentCrypto</p>
     </footer>
-
     <script src="app.js"></script>
 </body>
 </html>

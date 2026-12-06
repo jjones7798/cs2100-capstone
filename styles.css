@@ -43,6 +43,12 @@ main{
     justify-content:center;
 }
 
+#searchInput{
+    padding: 10px;
+    width:   250px;
+    margin-right: 10px;
+}
+
 #crypto-container{
     width:80%;
 
@@ -51,6 +57,20 @@ main{
     gap: 1rem;
     justify-content: center;
 
+
+.crypto-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 1rem;
+    width:   250px;
+    box-shadow: 0 2px 5px rgba(0,0,0, .2);
+
+    text-align: center;
+}
+.crypto-card img{
+    width: 75px;
+    height: 75px;
+}
 }
 
 footer{
