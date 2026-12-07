@@ -112,7 +112,7 @@ const searchButton =
         document.getElementById("marketCapError").textContent="";
 
         let valid = true;
-        let filteredCryptos = allCryptos;
+      
 
        
 
@@ -156,7 +156,8 @@ const searchButton =
         if(!valid)  {
             return;
         }
-
+          
+          let filteredCryptos = allCryptos;
 
             if (nameValue.trim() !== ""){
 
