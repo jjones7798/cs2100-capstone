@@ -1,7 +1,7 @@
-let allCryptos=[];
+let allCryptos= [];
 
 const API_URL=
-"https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=10&page=1";
+"https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd";
 
 class Crypto{
     constructor(coin) {
@@ -10,6 +10,8 @@ class Crypto{
         this.price=coin.current_price;
         this.marketCap=coin.market_cap;
         this.image=coin.image;
+        this.change24h =
+        coin.price_change_percentage_24h;
     }
 }
  async function fetchCryptoData(){
@@ -49,6 +51,14 @@ function renderCryptos(cryptoList){
       const card= document.createElement("div");
       card.classList.add("crypto-card");
 
+      if(crypto.change24h>= 0){
+        card.style.backgroundColor= "#90EE90"
+      }
+      else {
+
+        card.style.backgroundColor="#FFB6C1"
+      }
+
 
       const name=document.createElement("h2");
       name.textContent = crypto.name;
@@ -60,6 +70,11 @@ function renderCryptos(cryptoList){
       const price= document.createElement("p");
       price.textContent= 
       `Price: $${crypto.price.toLocaleString()}`;
+
+      const change = document.createElement("p");
+
+      change.textContent = 
+      `24h Change: ${crypto.change24h.toFixed(2)}%`;
 
         const marketCap = document.createElement("p");
  marketCap.textContent = 
@@ -73,6 +88,7 @@ function renderCryptos(cryptoList){
        card.appendChild(name);
       card.appendChild(symbol);
       card.appendChild(price);
+      card.appendChild(change);
       card.appendChild(marketCap);
 
       fragment.appendChild(card);
@@ -162,15 +178,6 @@ document.getElementById("priceError").textContent= "";
         "Price must be greater than 0";
 
         valid=false;
-     }
-
-     if (!email.value.includes("@"))   {
-
-        document.getElementById("emailError")
-
-             .textContent="valid email required";
-
-             valid=false;
      }
 
 
