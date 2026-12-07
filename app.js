@@ -146,7 +146,7 @@ document.getElementById("contactForm");
 form.addEventListener("submit", event => {
      
 document.getElementById("nameError").textContent= "";
-document.getElementById("emailError").textContent="";
+document.getElementById("marketCapError").textContent="";
 document.getElementById("priceError").textContent= "";
     event.preventDefault();
 
@@ -155,8 +155,8 @@ document.getElementById("priceError").textContent= "";
     const username =
     document.getElementById("username");
 
-    const email = 
-    document.getElementById("email");
+    const marketCap = 
+    document.getElementById("marketCap");
 
 
     const maxPrice =
@@ -180,15 +180,20 @@ document.getElementById("priceError").textContent= "";
         valid=false;
      }
 
+     if(
+        marketCap.value === "" ||
+        marketCap.value <= 0
+     )      {
 
-     const emailPattern = 
-     /^[^\s@]+@[^\s@]+$/;
-
-     if (!emailPattern.test(email.value))  {
-        document.getElementById("emailError")
-        .textContent = "Enter a valid email.";
+        document.getElementById("marketCapError")
+        .textContent =
+        "Market cap must be greater than 0";
+        
         valid=false;
      }
+
+
+    
 
      if(valid)  {
         alert("Form submitted successfully!");
