@@ -106,7 +106,6 @@ const searchButton =
        document.getElementById("searchButton");
 
     searchButton.addEventListener("click", () => {
-        console.log("Search button clicked");
         
         document.getElementById("nameError").textContent = "";
         document.getElementById("priceError").textContent="";
