@@ -9,7 +9,7 @@
 <body>
 
     <header>
-    <h1>CurrentCrypto Dashboard</h1>
+    <h1>CurrentCrypto</h1>
     <p> Track Cryptocurrency Prices</p>
     </header>
 
@@ -20,17 +20,20 @@
         <input
         type="text"
         id="nameSearch"
-        placeHolder="Search by Name">
+        placeHolder=" Coin Name">
+        <span id="nameError"></span>
 
         <input 
         type="number"
         id="priceSearch"
         placeholder="Max Price">
+        <span id="priceError"></span>
         
         <input 
         type="number"
         id="MarketCapSearch"
         placeholder="Min Market Cap">
+        <span id="marketCapError"></span>
 
         <button id="searchButton">
             Search
@@ -50,31 +53,8 @@
         <p> Cryptocurrency data will appear here.</p>
         </section>
 
-        <select id="sortSelect">
-        <option value="default">Sort By</option>
-        <option value="price">Price (Highest First)</option>
-        <option value="name">Name (A-Z)</option>
-        </select>
 
-        <form id="contactForm">
-
-            <label for="username">Name</label>
-            <input type="text" id="username">
-
-            <span id="nameError"></span>
-            <label for="marketCap">Minimum Market Cap</label>
-            <input type="number" id="marketCap">
-
-        <span id="emailError"></span>
-
-        <label for="maxPrice">Price Limit</label>
-        <input type="number" id="maxPrice">
-
-        <span id="marketCapError"></span>
-        <button type="submit">
-            Submit
-        </button>
-        </form>
+        
 
 
     </main>

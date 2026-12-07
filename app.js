@@ -101,33 +101,74 @@ function renderCryptos(cryptoList){
 
 }
 
+
 const searchButton =
        document.getElementById("searchButton");
 
     searchButton.addEventListener("click", () => {
+        console.log("Search button clicked");
+        
+        document.getElementById("nameError").textContent = "";
+        document.getElementById("priceError").textContent="";
+        document.getElementById("marketCapError").textContent="";
+
+        let valid = true;
+        let filteredCryptos = allCryptos;
+
+       
+
         const nameValue =
         document.getElementById("nameSearch")
         .value
         .toLowerCase();
-
+        
         const priceValue =
-        document.getElementById("priceSearch")
-        .value;
+        document.getElementById("priceSearch") .value;
 
         const marketCapValue =
-        document.getElementById("marketCapSearch")
-        .value;
+        document.getElementById("marketCapSearch").value;
 
-        let filteredCryptos = allCryptos;
 
-        if (nameValue !== "") {
+        if (
+            nameValue.trim() === "" &&
+           priceValue === "" &&
+           marketValue === "" 
+        )  {
+            document.getElementById("nameError").textContent =
+            "Please enter at least one search value.";
+            valid = false;
+
+        
+        } 
+    
+
+        if(priceValue !== "" && priceValue <= 0) {
+            document.getElementById("priceError").textContent =
+            "Price must be greater than 0.";
+             valid = false;
+        }
+
+        if(marketCapValue !== "" && marketCapValue <= 0) {
+            document.getElementById("marketCapError").textContent =
+            "Market cap must be greater than 0.";
+            valid=false;
+        }
+
+        if(!valid)  {
+            return;
+        }
+
+
+            if (nameValue.trim() !== ""){
+
+            
             filteredCryptos =
             filteredCryptos.filter(crypto =>
                 crypto.name
                 .toLowerCase()
                 .includes(nameValue)
             );
-        }
+            }
 
         if(priceValue !== ""){
             filteredCryptos =
@@ -165,67 +206,5 @@ const sortSelect =
         renderCryptos(sortedCryptos);
     });
 
-
-
-const form =
-document.getElementById("contactForm");
-
-form.addEventListener("submit", event => {
-     
-document.getElementById("nameError").textContent= "";
-document.getElementById("marketCapError").textContent="";
-document.getElementById("priceError").textContent= "";
-    event.preventDefault();
-
-    let valid=true;
-
-    const username =
-    document.getElementById("username");
-
-    const marketCap = 
-    document.getElementById("marketCap");
-
-
-    const maxPrice =
-    document.getElementById("maxPrice");
-
-     if (username.value.trim() === "") {
-
-        document.getElementById("nameError")
-        .textContent = "Name required";
-
-        valid=false;
-     }
-     if (
-        maxPrice.value === "" ||
-        maxPrice.value <= 0
-     )  {
-        document.getElementById("priceError")
-        .textContent =
-        "Price must be greater than 0";
-
-        valid=false;
-     }
-
-     if(
-        marketCap.value === "" ||
-        marketCap.value <= 0
-     )      {
-
-        document.getElementById("marketCapError")
-        .textContent =
-        "Market cap must be greater than 0";
-        
-        valid=false;
-     }
-
-
-    
-
-     if(valid)  {
-        alert("Form submitted successfully!");
-     }
-
-});
 
 fetchCryptoData();
