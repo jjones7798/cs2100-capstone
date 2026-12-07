@@ -19,8 +19,28 @@
 
         <input
         type="text"
-        id="searchInput"
-        placeHolder="Search cryptocurrencies">
+        id="nameSearch"
+        placeHolder="Search by Name">
+
+        <input 
+        type="number"
+        id="priceSearch"
+        placeholder="Max Price">
+        
+        <input 
+        type="number"
+        id="MarketCapSearch"
+        placeholder="Min Market Cap">
+
+        <button id="searchButton">
+            Search
+        </button>
+
+        <select id="sortSelect">
+        <option value="default">Sort By</option>
+        <option value="price">Price</option>
+        <option value="name">Name</option>
+        </select>
 
 
         <button  id="loadBtn"> Load Crypto Data</button>

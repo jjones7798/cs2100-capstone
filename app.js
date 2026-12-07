@@ -101,19 +101,46 @@ function renderCryptos(cryptoList){
 
 }
 
-const searchInput=
-    document.getElementById("searchInput");
+const searchButton =
+       document.getElementById("searchButton");
 
-    searchInput.addEventListener("input", () => {
+    searchButton.addEventListener("click", () => {
+        const nameValue =
+        document.getElementById("nameSearch")
+        .value
+        .toLowerCase();
 
-        const searchTerm =
-        searchInput.value.toLowerCase();
+        const priceValue =
+        document.getElementById("priceSearch")
+        .value;
 
-        const filteredCryptos =
-        allCryptos.filter(crypto =>
-            crypto.name.toLowerCase().includes(searchTerm)
+        const marketCapValue =
+        document.getElementById("marketCapSearch")
+        .value;
 
-        );
+        let filteredCryptos = allCryptos;
+
+        if (nameValue !== "") {
+            filteredCryptos =
+            filteredCryptos.filter(crypto =>
+                crypto.name
+                .toLowerCase()
+                .includes(nameValue)
+            );
+        }
+
+        if(priceValue !== ""){
+            filteredCryptos =
+            filteredCryptos.filter(crypto =>
+                crypto.price <= Number(priceValue)
+            );
+        }
+        if(marketCapValue !== "") {
+            filteredCryptos =
+            filteredCryptos.filter(crypto =>
+                crypto.marketCap >= Number(marketCapValue)
+            );
+        }
         renderCryptos(filteredCryptos);
     });
 const sortSelect =
