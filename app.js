@@ -56,7 +56,7 @@ function renderCryptos(cryptoList){
       }
       else {
 
-        card.style.backgroundColor="#FFB6C1"
+        card.style.backgroundColor="#FF4436"
       }
 
 
